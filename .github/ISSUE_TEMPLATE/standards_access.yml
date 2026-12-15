@@ -1,0 +1,113 @@
+name: Standards Library Access
+description: Request read-only access to the safety standards purchased by the Rust Foundation for the consortium
+title: Standards Library Access Request for [NAME]
+labels: ["standards access request"]
+assignees:
+  - PLeVasseur
+  - alexandruradovici
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NOTE: IF YOU ARE NOT YET A MEMBER OF THE SAFETY CRITICAL RUST CONSORTIUM, PLEASE [APPLY FOR MEMBERSHIP FIRST](https://github.com/rustfoundation/safety-critical-rust-consortium?tab=readme-ov-file#consortium-membership) BEFORE FILLING OUT THIS FORM.
+
+        The standards are kept on a Google Drive maintained by the Rust Foundation. You can find the list in the [Standards Library](https://github.com/rustfoundation/safety-critical-rust-consortium/blob/main/arewesafetycriticalyet.org/docs/main/standards-library.md).
+
+        We share these with consortium members for consortium work. Please ask for the documents you need for that work, including the particular parts if you need a collection. Access is read-only in your browser, and downloading, printing, copying and redistribution are not allowed.
+
+        PLeVasseur and alexandruradovici will review your membership and why you need these documents, then reply here. They’ll arrange sharing for approved requests. Keep in mind that this form just opens an issue.
+
+        > Note that the name, email address, and any company you provide will be public since GitHub issues are public. We do not use your information for any reason other than for granting access to the standards.
+  - type: dropdown
+    id: current-consortium-member
+    attributes:
+      label: Are you already a member of the Safety Critical Rust Consortium?
+      description: Access is granted to consortium members only.
+      options:
+        - 'Yes'
+        - 'No'
+      default: 1
+    validations:
+      required: true
+  - type: input
+    id: membership-issue
+    attributes:
+      label: Link to your consortium membership application issue
+      description: >-
+        Optional if you're already listed on a subcommittee members page
+        ([Coding Guidelines](https://arewesafetycriticalyet.org/coding_guidelines/members/),
+        [Tooling](https://arewesafetycriticalyet.org/tooling/members/),
+        [Liaison](https://arewesafetycriticalyet.org/liaison/members/)).
+        Otherwise, link your membership issue (for example https://github.com/rustfoundation/safety-critical-rust-consortium/issues/123).
+    validations:
+      required: false
+  - type: input
+    id: name
+    attributes:
+      label: What is your name?
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: What company, institution or other entity do you represent?
+      description: Write "Individual" if you are participating on your own behalf.
+    validations:
+      required: true
+  - type: input
+    id: email
+    attributes:
+      label: Email address to grant access to
+      description: Approved documents will be shared with this address for read-only viewing in your browser. Enter an email address you can use to sign in to Google Drive (a Google account or Google Workspace address).
+    validations:
+      required: true
+  - type: dropdown
+    id: standards
+    attributes:
+      label: Which standards do you need access to?
+      description: Pick only the standards you need for your consortium work.
+      multiple: true
+      options:
+        - ISO 26262:2018 (Parts 1–10)
+        - SAE JA1020 (2026-03)
+        - DO-178C
+        - DO-178C Errata
+        - DO-248C
+        - DO-330
+        - DO-331
+        - DO-332
+        - DO-333
+        - IEC 61508:2010 CMV (Parts 1–7)
+        - IEC TS 61508-3-1:2016
+        - IEC TS 61508-3-2:2024
+        - IEC TR 61508-3-3:2025
+        - IEC 62304:2006
+        - IEC 62304:2006/Amd 1:2015
+        - BS EN 50716:2023
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What consortium work do you need the standards for?
+      description: >-
+        Describe your consortium work and why you need each of the standards you selected.
+        For a multi-part collection, such as ISO 26262 or IEC 61508 CMV, tell us which parts you need.
+        If there's a relevant issue, guideline, analysis or liaison activity, please link it here.
+      placeholder: |-
+        Consortium work:
+        Standards and parts needed, and why:
+        Relevant links, if available:
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms of use
+      options:
+        - label: I will only view the standards online and will not download, print, copy, share or redistribute them, in whole or in part.
+          required: true
+        - label: I will use the standards only for Safety Critical Rust Consortium work.
+          required: true
+        - label: I understand that my access will be removed when I am no longer a member of the consortium.
+          required: true
