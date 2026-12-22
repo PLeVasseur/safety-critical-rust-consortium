@@ -49,7 +49,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/rustfoundation/safety-critical-rust-consortium/tree/main/arewesafetycriticalyet.org',
+            'https://github.com/Safety-Critical-Rust-Consortium/safety-critical-rust-consortium/tree/main/arewesafetycriticalyet.org',
         },
         blog: false,
         theme: {
@@ -124,7 +124,13 @@ const config: Config = {
           label: 'Liaison',
         },
         {
-          href: 'https://github.com/rustfoundation/safety-critical-rust-consortium',
+          type: 'doc',
+          docId: 'standards-library',
+          label: 'Standards Library',
+          position: 'left',
+        },
+        {
+          href: 'https://github.com/Safety-Critical-Rust-Consortium/safety-critical-rust-consortium',
           label: 'GitHub',
           position: 'right',
         },

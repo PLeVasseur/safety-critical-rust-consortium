@@ -1,0 +1,136 @@
+name: Standards Library Access
+description: Request read-only access to the safety standards purchased by the Rust Foundation for the consortium
+title: "Standards Library Access Request: "
+labels: ["standards access request"]
+assignees:
+  - PLeVasseur
+  - alexandruradovici
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Consortium members only.** If you are not yet a member of the Safety-Critical Rust Consortium, please [apply for membership first](https://github.com/Safety-Critical-Rust-Consortium/safety-critical-rust-consortium#consortium-membership) before submitting this form.
+
+        The standards are stored on a Google Drive maintained by the Rust Foundation. See the [Standards Library](https://arewesafetycriticalyet.org/docs/standards-library) for the full list of available publications and editions.
+
+        We share these with consortium members for active consortium work. Choose the industry bundle(s) or individual standard(s) you need. Access is read-only in your browser: downloading, printing, taking screenshots, screen-sharing, reproducing verbatim text or tables, redistributing, and exposing content to AI/LLM tools are not allowed. Citing clause numbers and writing original analyses, mappings, or guidelines in your own words is permitted.
+
+        A consortium standards administrator (currently [PLeVasseur](https://github.com/PLeVasseur) or [alexandruradovici](https://github.com/alexandruradovici)) will review your membership and why you need these standards, reply on this issue, and arrange sharing for approved requests. Submitting this form only opens a GitHub issue.
+
+        > **Privacy notice:** GitHub issues are public, so all responses you enter in this form (including name, organization, membership verification, consortium work description, and email if provided) will be visible publicly — avoid private or confidential details. See the consortium [Privacy Policy](https://github.com/Safety-Critical-Rust-Consortium/safety-critical-rust-consortium/blob/main/PRIVACY.md). If you prefer not to post your Google Drive email publicly, leave the email field blank and send it privately (with a link to your issue) to `safety-critical-rust-consortium-contact [at] rustfoundation [dot] org`. You can also submit your entire request privately to that address — include your name, organization, membership verification, the standards you need and why, your Google Drive email, and a statement that you accept the [usage terms](https://arewesafetycriticalyet.org/docs/standards-library#usage-terms).
+  - type: checkboxes
+    id: membership-confirmation
+    attributes:
+      label: Consortium membership
+      description: Access is granted only to current Safety-Critical Rust Consortium members.
+      options:
+        - label: I am already a member of the Safety-Critical Rust Consortium.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        Subcommittee member pages: [Coding Guidelines](https://arewesafetycriticalyet.org/coding_guidelines/members/), [Tooling](https://arewesafetycriticalyet.org/tooling/members/), [Liaison](https://arewesafetycriticalyet.org/liaison/members/).
+  - type: input
+    id: membership-verification
+    attributes:
+      label: Membership verification
+      description: Link your membership application issue, name the subcommittee members page above that lists you, or write "Applied via email" if you joined privately.
+      placeholder: "e.g. https://github.com/Safety-Critical-Rust-Consortium/safety-critical-rust-consortium/issues/<number>, Tooling members page, or Applied via email"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Full name
+      description: Please also add your name to the issue title above.
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+      description: What company, institution, or other entity do you represent? Write "Individual" if participating on your own behalf.
+    validations:
+      required: true
+  - type: input
+    id: email
+    attributes:
+      label: Google Drive email address (optional — public if entered here)
+      description: >-
+        Approved standards will be shared with this address for read-only browser viewing. It must be able to sign in to Google Drive
+        (a Google Workspace address, Gmail, or a Google account created with your existing work email).
+        Warning: anything entered here is public on GitHub. Leave blank to send your address privately to
+        safety-critical-rust-consortium-contact [at] rustfoundation [dot] org after opening this issue, including a link to your issue.
+        If you write from a different address than your membership email, we may contact your membership email to confirm.
+    validations:
+      required: false
+  - type: dropdown
+    id: standards
+    attributes:
+      label: Which standards bundles or individual standards do you need?
+      description: >-
+        Pick only the industry bundle(s) or individual one-off standard(s) needed for your consortium work.
+        Domain bundles appear first, followed by individual documents for one-off or mixed requests (for example, Automotive plus One-off DO-330).
+      multiple: true
+      options:
+        - "Cross-domain / Rust: SAE JA1020 (2026-03)"
+        - "Automotive: ISO 26262:2018 (Parts 1–10)"
+        - "Bundle: Aerospace (all 7 RTCA DO-* documents)"
+        - "Bundle: Industrial (IEC 61508:2010 CMV + 3 Part 3 supplements)"
+        - "Bundle: Medical (IEC 62304:2006 + AMD1:2015)"
+        - "Railway: BS EN 50716:2023"
+        - "One-off (Aerospace): DO-178C"
+        - "One-off (Aerospace): DO-178C Errata"
+        - "One-off (Aerospace): DO-248C"
+        - "One-off (Aerospace): DO-330"
+        - "One-off (Aerospace): DO-331"
+        - "One-off (Aerospace): DO-332"
+        - "One-off (Aerospace): DO-333"
+        - "One-off (Industrial): IEC 61508:2010 CMV (Parts 1–7)"
+        - "One-off (Industrial): IEC TS 61508-3-1:2016"
+        - "One-off (Industrial): IEC TS 61508-3-2:2024"
+        - "One-off (Industrial): IEC TR 61508-3-3:2025"
+        - "One-off (Medical): IEC 62304:2006"
+        - "One-off (Medical): IEC 62304:2006/AMD1:2015"
+    validations:
+      required: true
+  - type: textarea
+    id: specific-parts
+    attributes:
+      label: Specific parts only (optional — ISO 26262 or IEC 61508 CMV)
+      description: >-
+        Leave blank if you need all available parts of your selected multi-part standard(s).
+        If you only need specific parts, list them here (one per line).
+      placeholder: |-
+        e.g.
+        ISO 26262-6:2018
+        IEC 61508:2010 CMV Part 3
+    validations:
+      required: false
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What consortium work do you need these standards for?
+      description: >-
+        Describe your consortium work and why you need each selected bundle or individual standard.
+        If there is a relevant issue, coding guideline, analysis, or liaison activity, please link it here.
+      placeholder: |-
+        Consortium work:
+        Why each selected bundle / standard (and all or specific parts) is needed:
+        Relevant links, if available:
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms of use
+      description: These terms reflect publisher license restrictions and consortium access policy.
+      options:
+        - label: I will only view the standards online in my browser and will not download, print, screenshot, screen-share, redistribute, or copy verbatim text or tables from them (citing clause numbers and writing original analyses, mappings, or guidelines in my own words is permitted).
+          required: true
+        - label: I will not upload, paste, or expose standards content to AI or LLM tools, including browser AI assistants or extensions.
+          required: true
+        - label: I will use the standards only for Safety-Critical Rust Consortium work and respect all applicable copyright and license terms.
+          required: true
+        - label: I understand that access is subject to periodic review and will be removed when the approved consortium work ends or when I am no longer a member, and I will notify a consortium standards administrator if either changes.
+          required: true
